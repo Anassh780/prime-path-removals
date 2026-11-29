@@ -492,7 +492,7 @@ export function AdminDashboard({
 
         {/* Main Workspace Tabs */}
         <Tabs defaultValue="orders">
-          <TabsList className="w-full justify-start overflow-x-auto sm:w-auto">
+          <TabsList className="grid w-full grid-cols-2 sm:inline-flex sm:w-auto">
             <TabsTrigger value="orders">
               <ClipboardList className="size-4" aria-hidden="true" />
               Orders ({orders.length})
@@ -579,9 +579,96 @@ export function AdminDashboard({
                 </p>
               </div>
             ) : (
-              <div className="overflow-hidden rounded-xl border border-line bg-white shadow-card">
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-sm">
+              <>
+                <div className="space-y-3 md:hidden">
+                  {filteredOrders.map((order) => {
+                    const statusKey = ORDER_STATUSES.includes(
+                      order.status as OrderStatus,
+                    )
+                      ? (order.status as OrderStatus)
+                      : "new";
+                    const meta = ORDER_STATUS_META[statusKey];
+
+                    return (
+                      <div
+                        key={order.id}
+                        className="rounded-xl border border-line bg-white p-4 shadow-card"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <span className="font-mono text-xs font-semibold text-royal-700">
+                              {order.reference}
+                            </span>
+                            <p className="mt-0.5 font-medium text-ink">
+                              {order.full_name}
+                            </p>
+                          </div>
+                          <Badge variant={meta.variant}>{meta.label}</Badge>
+                        </div>
+
+                        <div className="mt-3 space-y-1 text-xs text-ink-soft">
+                          <p className="font-medium text-ink">
+                            {order.moving_from} → {order.moving_to}
+                          </p>
+                          <p>
+                            Move: {formatDate(order.moving_date)} ·{" "}
+                            {PROPERTY_TYPE_LABELS[order.property_type] ??
+                              order.property_type}
+                          </p>
+                          <p className="truncate text-ink-muted">
+                            {(order.services ?? []).join(", ")}
+                          </p>
+                          {(order.quoted_price || order.assigned_crew) && (
+                            <p className="pt-1 font-medium text-ink">
+                              {[order.quoted_price, order.assigned_crew]
+                                .filter(Boolean)
+                                .join(" · ")}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3">
+                          <Select
+                            value={statusKey}
+                            onValueChange={(val) =>
+                              handleQuickOrderStatus(
+                                order.id,
+                                val as OrderStatus,
+                              )
+                            }
+                          >
+                            <SelectTrigger className="h-9 w-36 text-xs">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {ORDER_STATUSES.map((st) => (
+                                <SelectItem key={st} value={st}>
+                                  {ORDER_STATUS_META[st].label}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => {
+                              setSelectedOrder(order);
+                              setOrderDialogOpen(true);
+                            }}
+                          >
+                            Manage
+                          </Button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="hidden overflow-hidden rounded-xl border border-line bg-white shadow-card md:block">
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse text-left text-sm">
                     <thead>
                       <tr className="border-b border-line bg-surface-subtle text-xs font-semibold uppercase tracking-[0.06em] text-ink-muted">
                         <th className="px-4 py-3">Reference</th>
@@ -707,6 +794,7 @@ export function AdminDashboard({
                   </table>
                 </div>
               </div>
+              </>
             )}
           </TabsContent>
 
@@ -762,9 +850,66 @@ export function AdminDashboard({
                 </p>
               </div>
             ) : (
-              <div className="overflow-hidden rounded-xl border border-line bg-white shadow-card">
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-sm">
+              <>
+                <div className="space-y-3 md:hidden">
+                  {filteredEnquiries.map((enquiry) => {
+                    const statusKey = ENQUIRY_STATUSES.includes(
+                      enquiry.status as EnquiryStatus,
+                    )
+                      ? (enquiry.status as EnquiryStatus)
+                      : "new";
+                    const meta = ENQUIRY_STATUS_META[statusKey];
+
+                    return (
+                      <div
+                        key={enquiry.id}
+                        className="rounded-xl border border-line bg-white p-4 shadow-card"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <span className="font-mono text-xs font-semibold text-royal-700">
+                              {enquiry.reference}
+                            </span>
+                            <p className="mt-0.5 font-medium text-ink">
+                              {enquiry.name}
+                            </p>
+                          </div>
+                          <Badge variant={meta.variant}>{meta.label}</Badge>
+                        </div>
+
+                        <div className="mt-2.5 space-y-1 text-xs text-ink-soft">
+                          <p className="font-medium text-ink">
+                            {enquiry.subject}
+                          </p>
+                          <p className="line-clamp-2 text-ink-soft">
+                            {enquiry.message}
+                          </p>
+                          <p className="text-ink-muted">
+                            {formatDate(enquiry.created_at)}
+                          </p>
+                        </div>
+
+                        <div className="mt-3 flex justify-end border-t border-line pt-3">
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => {
+                              setSelectedEnquiry(enquiry);
+                              setEnquiryDialogOpen(true);
+                            }}
+                          >
+                            Manage
+                          </Button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="hidden overflow-hidden rounded-xl border border-line bg-white shadow-card md:block">
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse text-left text-sm">
                     <thead>
                       <tr className="border-b border-line bg-surface-subtle text-xs font-semibold uppercase tracking-[0.06em] text-ink-muted">
                         <th className="px-4 py-3">Reference</th>
@@ -844,6 +989,7 @@ export function AdminDashboard({
                   </table>
                 </div>
               </div>
+              </>
             )}
           </TabsContent>
 

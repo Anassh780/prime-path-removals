@@ -5,9 +5,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 import { Providers } from "@/app/providers";
-import { BookingBubble } from "@/components/layout/booking-bubble";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { SiteChrome } from "@/components/layout/site-chrome";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/config/site";
@@ -123,15 +121,7 @@ export default function RootLayout({
             Skip to content
           </a>
 
-          <SiteHeader />
-
-          <main id="main" tabIndex={-1} className="min-h-[60vh] focus:outline-none">
-            {children}
-          </main>
-
-          <SiteFooter />
-
-          <BookingBubble />
+          <SiteChrome>{children}</SiteChrome>
 
           <Toaster />
         </Providers>

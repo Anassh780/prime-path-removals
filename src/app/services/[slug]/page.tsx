@@ -10,8 +10,9 @@ import { RelatedServices } from "@/components/services/related-services";
 import { ServiceDetailHero } from "@/components/services/service-detail-hero";
 import { ServiceEnquiryCard } from "@/components/services/service-enquiry-card";
 import { ServicesCta } from "@/components/services/services-cta";
+import { siteConfig } from "@/config/site";
 import { getService, services } from "@/content/services";
-import { buildMetadata } from "@/lib/seo";
+import { baseUrl, buildMetadata } from "@/lib/seo";
 
 type ServicePageProps = {
   params: Promise<{ slug: string }>;
@@ -78,8 +79,49 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   const spotlight = serviceSpotlightImages[slug];
 
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: service.metaDescription,
+    url: `${baseUrl}/services/${service.slug}`,
+    provider: {
+      "@type": "Organization",
+      name: siteConfig.legalName,
+      url: baseUrl,
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Services",
+        item: `${baseUrl}/services`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: service.navLabel,
+        item: `${baseUrl}/services/${service.slug}`,
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <ServiceDetailHero service={service} />
 
       <Section tone="default">

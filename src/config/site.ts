@@ -15,7 +15,7 @@ const env = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "07386 502 195",
   address: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ?? "",
   hours: process.env.NEXT_PUBLIC_BUSINESS_HOURS ?? "",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://primehouseremovals.co.uk",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.primehouseremovals.com",
 };
 
 export const siteConfig = {

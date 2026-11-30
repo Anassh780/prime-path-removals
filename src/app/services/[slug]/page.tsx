@@ -89,6 +89,12 @@ export default async function ServicePage({ params }: ServicePageProps) {
       "@type": "Organization",
       name: siteConfig.legalName,
       url: baseUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${baseUrl}/icons/icon-512x512.png`,
+        width: 512,
+        height: 512,
+      },
     },
   };
 

@@ -20,12 +20,20 @@ export const metadata: Metadata = buildMetadata({
   path: "/",
 });
 
+const baseUrl = siteConfig.url.replace(/\/$/, "");
+
 /** Structured data limited to facts the business has actually supplied. */
 const organisationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: siteConfig.legalName,
-  url: siteConfig.url,
+  url: baseUrl,
+  logo: {
+    "@type": "ImageObject",
+    url: `${baseUrl}/icons/icon-512x512.png`,
+    width: 512,
+    height: 512,
+  },
   description: siteConfig.description,
 };
 

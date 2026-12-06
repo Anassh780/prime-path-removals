@@ -21,7 +21,7 @@ export function buildMetadata({
   image = "/opengraph-image",
   noIndex = false,
 }: BuildMetadataArgs): Metadata {
-  const url = `${baseUrl}${path === "/" ? "" : path}`;
+  const url = path === "/" ? `${baseUrl}/` : `${baseUrl}${path}`;
 
   return {
     title,

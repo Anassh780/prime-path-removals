@@ -23,6 +23,14 @@ export const metadata: Metadata = buildMetadata({
 const baseUrl = siteConfig.url.replace(/\/$/, "");
 
 /** Structured data limited to facts the business has actually supplied. */
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteConfig.name,
+  alternateName: siteConfig.shortName,
+  url: `${baseUrl}/`,
+};
+
 const organisationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -53,6 +61,10 @@ const faqSchema = {
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationSchema) }}

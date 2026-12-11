@@ -80,8 +80,10 @@ export const footerNav = {
   services: [
     { label: "House removals", href: "/services/house-removals" },
     { label: "Office relocations", href: "/services/office-relocations" },
-    { label: "Packing & loading", href: "/services/packing-and-loading" },
+    { label: "Warehouse moving", href: "/services/warehouse-moving" },
     { label: "Furniture moving", href: "/services/furniture-moving" },
+    { label: "Packing & loading", href: "/services/packing-and-loading" },
+    { label: "Waste removal", href: "/services/waste-removal" },
     { label: "Property clearance", href: "/services/property-clearance" },
   ],
 } as const;

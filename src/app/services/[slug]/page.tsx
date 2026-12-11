@@ -86,9 +86,9 @@ export default async function ServicePage({ params }: ServicePageProps) {
     description: service.metaDescription,
     url: `${baseUrl}/services/${service.slug}`,
     provider: {
-      "@type": "Organization",
+      "@type": "MovingCompany",
       name: siteConfig.legalName,
-      url: baseUrl,
+      url: `${baseUrl}/`,
       logo: {
         "@type": "ImageObject",
         url: `${baseUrl}/icons/icon-512x512.png`,

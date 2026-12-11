@@ -26,6 +26,10 @@ const plusJakarta = Plus_Jakarta_Sans({
 const baseUrl = siteConfig.url.replace(/\/$/, "");
 const homeTitle = `${siteConfig.name} | ${siteConfig.tagline}`;
 
+const googleSiteVerification =
+  process.env.GOOGLE_SITE_VERIFICATION?.trim() ||
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
@@ -80,10 +84,10 @@ export const metadata: Metadata = {
     shortcut: ["/favicon.ico"],
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
-  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+  ...(googleSiteVerification
     ? {
         verification: {
-          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+          google: googleSiteVerification,
         },
       }
     : {}),

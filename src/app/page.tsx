@@ -10,8 +10,15 @@ import { Process } from "@/components/home/process";
 import { ServicesOverview } from "@/components/home/services-overview";
 import { Testimonials } from "@/components/home/testimonials";
 import { WhyChoose } from "@/components/home/why-choose";
-import { siteConfig } from "@/config/site";
+import {
+  hasAddress,
+  hasEmail,
+  hasHours,
+  hasPhone,
+  siteConfig,
+} from "@/config/site";
 import { faqs } from "@/content/faqs";
+import { services } from "@/content/services";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -31,11 +38,11 @@ const websiteSchema = {
   url: `${baseUrl}/`,
 };
 
-const organisationSchema = {
+const movingCompanySchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "MovingCompany",
   name: siteConfig.legalName,
-  url: baseUrl,
+  url: `${baseUrl}/`,
   logo: {
     "@type": "ImageObject",
     url: `${baseUrl}/icons/icon-512x512.png`,
@@ -43,6 +50,23 @@ const organisationSchema = {
     height: 512,
   },
   description: siteConfig.description,
+  ...(hasPhone ? { telephone: siteConfig.contact.phone } : {}),
+  ...(hasEmail ? { email: siteConfig.contact.email } : {}),
+  ...(hasAddress ? { address: siteConfig.contact.address } : {}),
+  ...(hasHours ? { openingHours: siteConfig.contact.hours } : {}),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Removal and moving services",
+    itemListElement: services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.title,
+        description: service.summary,
+        url: `${baseUrl}/services/${service.slug}`,
+      },
+    })),
+  },
 };
 
 const faqSchema = {
@@ -67,7 +91,9 @@ export default function HomePage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(movingCompanySchema),
+        }}
       />
       <script
         type="application/ld+json"
